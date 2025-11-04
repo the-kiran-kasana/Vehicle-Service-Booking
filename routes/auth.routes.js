@@ -19,6 +19,9 @@ userRoutes.post("/signup", async (req, res) => {
     // Hash password
     const hash = await bcrypt.hash(password, saltRounds);
     await userModel.create({ username,  email, password: hash , role});
+    let registerLink = `http://localhost:8080/userRoutes/sendEmail`
+    res.status(200).json({message : "reset password link sent to the register email" ,  registerLink })
+
     res.status(200).json({ msg: "Signup success" });
 
   } catch (err) {
@@ -72,7 +75,7 @@ const transporter = nodemailer.createTransport({
 userRoutes.get("/sendEmail" , async (req, res) =>{
          const info = await transporter.sendMail({
              from: '"kiran kasana" <${process.env.GOOGLE_APP_EMAIL}>',
-             to: "kkasanacoder@gmail.com" ,"kashish.agrahari@masaischool.com",
+             to: "kkasanacoder@gmail.com",
              subject: "this is email sender",
              html: "<b> successful registration , Vehicle Service Booking app</b>",
            });

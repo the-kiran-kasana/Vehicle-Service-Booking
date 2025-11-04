@@ -6,8 +6,7 @@ const userSchema = new mongoose.Schema({
         email: {type:String,required:true,unique:true},
         password: {type:String,required:true},
         role:{type:String, enum:["admin" , "user"], required:true , default:"user"},
-//        profileId:{type:Number}
-        createdAt : {type:Date};
+        createdAt : Date
 
 })
 
